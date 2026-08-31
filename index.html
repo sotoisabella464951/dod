@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妖精漫画好看的韩国漫画_燃爆热舞合集</title>
+    <meta name="description" content="美女跳舞全集ai汇聚全球热门舞蹈视频资源，涵盖街舞、爵士舞、韩舞、拉丁舞等多种风格，通过人工智能推荐算法，为用户呈现高清流畅的舞蹈合集内容，让你一次看过瘾。立即访问，开启专属舞蹈视听盛宴，感受舞蹈之美。">
+    <meta name="keywords" content="美女跳舞全集ai,AI舞蹈视频,高清舞蹈合集,热门舞曲,街舞视频,韩舞MV合集,智能推荐">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ===== 全局CSS变量与基础样式 ===== */
+        :root {
+            --primary: #FF5C8A;
+            --primary-light: #FFA2C0;
+            --accent: #8B5CF6;
+            --bg-main: #0B0D1A;
+            --bg-card: rgba(255, 255, 255, 0.06);
+            --bg-card-hover: rgba(255, 255, 255, 0.12);
+            --text-main: #F0F0F5;
+            --text-sub: #A0A4B8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.45);
+            --font-size: 16px;
+            --line-height: 1.85;
+            --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* ===== 粒子背景层 ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        /* ===== 滚动进度条 ===== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        /* ===== 通用容器 ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== 固定导航栏 ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 13, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        .site-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 2px 12px rgba(255, 92, 138, 0.3);
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .main-nav a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 2px;
+        }
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        .main-nav a:hover {
+            color: var(--text-main);
+        }
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        /* ===== 首屏Banner ===== */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0B0D1A 0%, #1A1538 50%, #2D1B4E 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 64px;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 92, 138, 0.25), transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: glow 8s ease-in-out infinite alternate;
+        }
+        .banner::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 15%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            animation: glow 6s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes glow {
+            0% {
+                transform: scale(1) translateY(0);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.15) translateY(-20px);
+                opacity: 1;
+            }
+        }
+        .banner .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .banner-left {
+            flex: 1;
+            min-width: 320px;
+            max-width: 540px;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-main);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+        .banner-tag i {
+            font-size: 12px;
+            color: var(--primary);
+        }
+        .banner h1 {
+            font-size: 50px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        .banner-sub {
+            color: var(--text-sub);
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            max-width: 480px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: var(--text-sub);
+            backdrop-filter: blur(6px);
+            transition: var(--transition);
+        }
+        .banner-tags span:hover {
+            background: rgba(255, 92, 138, 0.15);
+            border-color: rgba(255, 92, 138, 0.3);
+            color: var(--text-main);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(255, 92, 138, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 92, 138, 0.5);
+            background: #ff4d7a;
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .banner-right {
+            flex: 1;
+            min-width: 360px;
+            max-width: 560px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+        }
+        .mock-window {
+            width: 100%;
+            max-width: 520px;
+            background: #1A1C2E;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+            transition: var(--transition);
+        }
+        .mock-window:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+        .mock-topbar {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .mock-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .mock-dot.red {
+            background: #FF5F57;
+        }
+        .mock-dot.yellow {
+            background: #FEBC2E;
+        }
+        .mock-dot.green {
+            background: #28C840;
+        }
+        .mock-url {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 3px 14px;
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-left: 8px;
+            flex: 1;
+        }
+        .mock-body {
+            display: flex;
+            padding: 20px;
+            gap: 16px;
+            min-height: 220px;
+        }
+        .mock-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 80px;
+            flex-shrink: 0;
+        }
+        .mock-left .mini-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .mock-left .mini-name {
+            font-size: 13px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .mock-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px solid rgba(255, 255, 255, 0.06);
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0 16px;
+        }
+        .ring-chart {
+            width: 120px;
+            height: 120px;
+        }
+        .ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+        .ring-progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 47;
+            transform-origin: center;
+            animation: ringRotate 3s ease-out forwards;
+        }
+        @keyframes ringRotate {
+            from {
+                stroke-dashoffset: 314;
+            }
+            to {
+                stroke-dashoffset: 47;
+            }
+        }
+        .ring-text {
+            fill: var(--text-main);
+            font-size: 24px;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+        .ring-label {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-top: 8px;
+            text-align: center;
+        }
+        .mock-right {
+            width: 110px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+        }
+        .mock-data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .mock-data-label {
+            font-size: 11px;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mock-data-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        /* ===== 模块通用标题 ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .section-title h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+        .section-title p {
+            color: var(--text-sub);
+            font-size: 16px;
+        }
+        .section-divider {
+            width: 56px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            margin: 20px auto 40px;
+        }
+        /* ===== 核心优势模块 ===== */
+        .advantage-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #0B0D1A 0%, #121428 100%);
+            position: relative;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .advantage-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-pill);
+            padding: 36px 28px 32px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            transition: var(--transition);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 92, 138, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .advantage-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 92, 138, 0.2), rgba(139, 92, 246, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.7;
+        }
+        /* ===== 精选视频模块 ===== */
+        .video-section {
+            padding: 80px 0;
+            background: #0B0D1A;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .video-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 92, 138, 0.25);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-cate {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            z-index: 2;
+        }
+        .play-btn {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+            z-index: 2;
+        }
+        .video-card:hover .play-btn {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            font-size: 13px;
+            color: var(--text-sub);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .video-card .tag-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+            font-size: 13px;
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+        .tag-video {
+            background: rgba(255, 92, 138, 0.2);
+            color: var(--primary-light);
+            font-size: 13px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        /* ===== 相关资讯模块 ===== */
+        .news-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #0B0D1A 0%, #141028 100%);
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            min-height: 210px;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 92, 138, 0.2);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 14px;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 50px;
+            margin-bottom: 10px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-sub);
+            line-height: 1.65;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 15px;
+            color: var(--text-sub);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding-top: 16px;
+            transition: var(--transition);
+        }
+        .news-link:hover {
+            color: var(--primary);
+        }
+        /* ===== FAQ模块 ===== */
+        .faq-section {
+            padding: 80px 0;
+            background: #0B0D1A;
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 92, 138, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question i {
+            color: var(--primary);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .faq-question h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            flex: 1;
+        }
+        .faq-toggle {
+            color: var(--text-sub);
+            transition: var(--transition);
+            font-size: 14px;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 24px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 24px 24px;
+        }
+        .faq-answer p {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.8;
+            border-left: 3px solid var(--primary);
+            padding-left: 16px;
+            margin-top: 4px;
+        }
+        /* ===== 评论模块 ===== */
+        .comment-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #0B0D1A 0%, #12132A 100%);
+        }
+        .comment-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 40px;
+        }
+        .comment-form-wrap {
+            width: 320px;
+            flex-shrink: 0;
+        }
+        .comment-form-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 16px;
+            color: var(--text-main);
+            font-size: 15px;
+            margin-bottom: 16px;
+            transition: var(--transition);
+            outline: none;
+            font-family: inherit;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .comment-form-card textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .comment-form-card button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .comment-form-card button:hover {
+            background: #ff4d7a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 92, 138, 0.4);
+        }
+        /* 评论列表 */
+        .comment-list-wrap {
+            flex: 1;
+            max-height: 700px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+        }
+        .comment-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 92, 138, 0.12);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .comment-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .comment-time {
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 2px 10px;
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+        .comment-text {
+            font-size: 15px;
+            color: var(--text-main);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .comment-reply {
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-reply:hover {
+            color: var(--primary);
+        }
+        .comment-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+        .comment-loading {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 14px;
+            padding: 20px 0;
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+        .site-footer .disclaimer {
+            margin-top: 6px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 1024px) {
+            .banner .container {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+            .banner-left {
+                max-width: 100%;
+            }
+            .banner-btns {
+                justify-content: center;
+            }
+            .banner-tags {
+                justify-content: center;
+            }
+            .banner-right {
+                min-width: 300px;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                flex-direction: column;
+            }
+            .comment-form-wrap {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            .site-header .container {
+                height: 56px;
+            }
+            .main-nav {
+                gap: 16px;
+            }
+            .main-nav a {
+                font-size: 14px;
+            }
+            .logo-text {
+                font-size: 17px;
+            }
+            .banner {
+                height: auto;
+                min-height: 0;
+                padding: 100px 0 40px;
+            }
+            .banner h1 {
+                font-size: 34px;
+            }
+            .banner-sub {
+                font-size: 15px;
+            }
+            .banner-right {
+                min-width: 100%;
+            }
+            .mock-window {
+                transform: none;
+            }
+            .mock-body {
+                flex-direction: column;
+                padding: 14px;
+            }
+            .mock-left,
+            .mock-right {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .mock-center {
+                border: none;
+                padding: 10px 0;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+            .faq-question h3 {
+                font-size: 16px;
+            }
+            .comment-wrapper {
+                padding: 20px 16px;
+            }
+            .comment-list-wrap {
+                max-height: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 滚动进度条 -->
+    <div id="scroll-progress"></div>
+    <!-- 粒子背景 -->
+    <canvas id="particle-canvas"></canvas>
+    <!-- ===== 固定导航栏 ===== -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <svg class="logo-icon" width="42" height="42" viewBox="0 0 42 42" aria-label="舞集AI">
+                    <rect width="42" height="42" rx="10" fill="url(#logoGrad)" />
+                    <circle cx="21" cy="15" r="5" fill="white" />
+                    <path d="M14 30 Q20 22 23 18 Q26 14 32 16" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                    <path d="M23 18 L14 30" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="42" y2="42">
+                            <stop offset="0%" stop-color="#FF5C8A" />
+                            <stop offset="100%" stop-color="#8B5CF6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">舞集AI</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言评论</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- ===== 首屏Banner ===== -->
+        <section class="banner" id="home">
+            <div class="container">
+                <div class="banner-left">
+                    <span class="banner-tag"><i class="fas fa-arrow-right"></i> 全新AI舞蹈体验</span>
+                    <h1>探索AI舞蹈新视界</h1>
+                    <p class="banner-sub">美女跳舞全集ai，集全球热门舞蹈视频于一体的智能推荐平台，用AI技术重新定义舞蹈观赏体验。</p>
+                    <div class="banner-tags">
+                        <span>智能推荐</span>
+                        <span>高清画质</span>
+                        <span>实时更新</span>
+                        <span>全风格覆盖</span>
+                    </div>
+                    <div class="banner-btns">
+                        <a href="#section-video" class="btn-primary"><i class="fas fa-play"></i> 立即观看</a>
+                        <a href="#section-advantage" class="btn-secondary"><i class="fas fa-info-circle"></i> 了解更多</a>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <div class="mock-window">
+                        <div class="mock-topbar">
+                            <span class="mock-dot red"></span>
+                            <span class="mock-dot yellow"></span>
+                            <span class="mock-dot green"></span>
+                            <div class="mock-url">https://wuji-ai.dance</div>
+                        </div>
+                        <div class="mock-body">
+                            <div class="mock-left">
+                                <div class="mini-icon"><i class="fas fa-music" style="color:#fff;font-size:18px;"></i></div>
+                                <div class="mini-name">AI舞集</div>
+                            </div>
+                            <div class="mock-center">
+                                <svg class="ring-chart" viewBox="0 0 120 120">
+                                    <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="ring-progress" cx="60" cy="60" r="50"></circle>
+                                    <text x="60" y="67" class="ring-text">85%</text>
+                                </svg>
+                                <div class="ring-label">推荐精准度</div>
+                            </div>
+                            <div class="mock-right">
+                                <div class="mock-data-item">
+                                    <span class="mock-data-label">视频库</span>
+                                    <span class="mock-data-value">128万+</span>
+                                </div>
+                                <div class="mock-data-item">
+                                    <span class="mock-data-label">日更新</span>
+                                    <span class="mock-data-value">500+</span>
+                                </div>
+                                <div class="mock-data-item">
+                                    <span class="mock-data-label">用户</span>
+                                    <span class="mock-data-value">1200万</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 核心优势模块 ===== -->
+        <section class="advantage-section" id="section-advantage">
+            <div class="container">
+                <div class="section-title">
+                    <h2>核心优势</h2>
+                    <p>为什么选择美女跳舞全集ai，六大核心优势带你领略AI舞蹈之美</p>
+                </div>
+                <div class="advantage-grid">
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-brain"></i></div>
+                        <h3>智能AI推荐</h3>
+                        <p>基于深度学习算法，精准匹配你的舞蹈偏好，从海量内容中找到你喜欢的作品。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-highlighter"></i></div>
+                        <h3>超清画质体验</h3>
+                        <p>支持4K超清播放，画面细腻流畅，每一支舞蹈的细节都不错过，沉浸式观赏。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-globe-asia"></i></div>
+                        <h3>全风格覆盖</h3>
+                        <p>从街舞到芭蕾，从韩舞到民族舞，万种舞蹈风格一网打尽，包容多元。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>每日实时更新</h3>
+                        <p>每日新增热门舞蹈内容，紧跟潮流趋势，不错过任何一支精彩舞蹈的诞生。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-sync"></i></div>
+                        <h3>多端无缝同步</h3>
+                        <p>手机、平板、电脑、电视，随时随地继续观看，观看进度实时自动同步。</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-heart"></i></div>
+                        <h3>个性化定制</h3>
+                        <p>自定义舞蹈风格偏好，结合AI学习行为习惯，打造专属于你的舞蹈推荐流。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 精选视频模块 ===== -->
+        <section class="video-section" id="section-video">
+            <div class="container">
+                <div class="section-title">
+                    <h2>精选<em style="color:var(--primary);font-style:normal;">热门</em>舞蹈视频</h2>
+                    <p>AI精选高人气舞蹈作品，风格涵盖全球主流舞种</p>
+                </div>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#FF5C8A,#8B5CF6);">
+                            <span class="video-cate"><i class="fas fa-music"></i> 韩舞</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">04:35</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">《Next Level》AI高清版</h3>
+                            <p class="video-desc">女团劲舞，AI加持画质终极进化，每个动作都燃到极致。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-play-circle"></i> 126万</span>
+                                <span><i class="fas fa-thumbs-up"></i> 4.2万</span>
+                            </div>
+                            <div class="tag-group">
+                                <span class="tag-video">主推</span>
+                                <span class="tag">AI修复</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#11998e,#38ef7d);">
+                            <span class="video-cate"><i class="fas fa-fire"></i> 街舞</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">06:12</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">Breaking地板动作大师集锦</h3>
+                            <p class="video-desc">顶级B-Boy炫技时刻，力量与美学的完美融合。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-play-circle"></i> 89万</span>
+                                <span><i class="fas fa-thumbs-up"></i> 2.8万</span>
+                            </div>
+                            <div class="tag-group">
+                                <span class="tag">Breaking</span>
+                                <span class="tag">炫技</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+                            <span class="video-cate"><i class="fas fa-cocktail"></i> 爵士</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">03:48</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">Señorita爵士舞魅力演绎</h3>
+                            <p class="video-desc">一曲西班牙风情，舞姿妖娆撩人，浪漫满屏。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-play-circle"></i> 156万</span>
+                                <span><i class="fas fa-thumbs-up"></i> 6.3万</span>
+                            </div>
+                            <div class="tag-group">
+                                <span class="tag-video">主推</span>
+                                <span class="tag">爵士</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">
+                            <span class="video-cate"><i class="fas fa-feather-alt"></i> 古典舞</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">05:20</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">古典舞《采薇》如诗如画</h3>
+                            <p class="video-desc">轻盈水袖，舞出千年古韵，美到骨子里的东方典雅。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-play-circle"></i> 67万</span>
+                                <span><i class="fas fa-thumbs-up"></i> 1.9万</span>
+                            </div>
+                            <div class="tag-group">
+                                <span class="tag">古典</span>
+                                <span class="tag">水袖</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#f2994a,#f2c94c);">
+                            <span class="video-cate"><i class="fas fa-bolt"></i> 现代舞</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">04:02</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">Urban编舞《Despacito》</h3>
+                            <p class="video-desc">节奏与身体的完美碰撞，Urban风格教科书级演绎。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-play-circle"></i> 210万</span>
+                                <span><i class="fas fa-thumbs-up"></i> 8.7万</span>
+                            </div>
+                            <div class="tag-group">
+                                <span class="tag-video">主推</span>
+                                <span class="tag">Urban</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#a855f7,#6366f1);">
+                            <span class="video-cate"><i class="fas fa-drum"></i> 拉丁舞</span>
+                            <div class="play-btn"><i class="fas fa-play"></i></div>
+                            <span class="video-duration">03:15</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">桑巴狂欢节现场实录</h3>
+                            <p class="video-desc">热情似火的桑巴舞曲，点燃全场观众的热情。</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-play-circle"></i> 98万</span>
+                                <span><i class="fas fa-thumbs-up"></i> 3.5万</span>
+                            </div>
+                            <div class="tag-group">
+                                <span class="tag">拉丁</span>
+                                <span class="tag">桑巴</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 相关资讯模块 ===== -->
+        <section class="news-section" id="section-news">
+            <div class="container">
+                <div class="section-title">
+                    <h2>相关资讯</h2>
+                    <p>掌握舞蹈行业动态，深度了解AI舞蹈领域前沿</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <span class="news-date">2026-02-12</span>
+                        <h3 class="news-title">AI如何改变舞蹈教学与观赏体验</h3>
+                        <p class="news-excerpt">从动作捕捉到智能剪辑，AI技术正在深入舞蹈创作的各个环节，为舞者与观众带来前所未有的体验。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <span class="news-date">2026-02-08</span>
+                        <h3 class="news-title">韩舞MV拍摄幕后：灯光与镜头语言</h3>
+                        <p class="news-excerpt">走进韩舞MV的拍摄现场，揭秘灯光师与摄影师如何用光影打造出令人惊叹的视觉画面。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <span class="news-date">2026-02-05</span>
+                        <h3 class="news-title">舞蹈综艺为何在2026年再度翻红</h3>
+                        <p class="news-excerpt">从《舞蹈生》到《热烈》，舞蹈类综艺以专业性与观赏性兼顾的特质，重新赢得大众关注。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <span class="news-date">2026-01-28</span>
+                        <h3 class="news-title">舞蹈视频剪辑师分享热门制作技巧</h3>
+                        <p class="news-excerpt">一名资深舞蹈视频剪辑师分享如何通过节奏卡点、镜头切换等技巧，打造高完播率的舞蹈短视频。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <span class="news-date">2026-01-20</span>
+                        <h3 class="news-title">从街舞到民族舞，多元化舞蹈内容大盘点</h3>
+                        <p class="news-excerpt">2026年舞蹈内容生态更加丰富多元，街舞、民族舞、国标舞等各舞种百花齐放。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <span class="news-date">2026-01-15</span>
+                        <h3 class="news-title">AI时代舞蹈视频创作的五大趋势</h3>
+                        <p class="news-excerpt">AI生成、虚拟舞者、智能编舞……盘点2026年舞蹈视频创作的五大不可忽视的行业趋势。</p>
+                        <a href="#" class="news-link">查看详情 →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 常见问题模块 ===== -->
+        <section class="faq-section" id="section-faq">
+            <div class="container">
+                <div class="section-title">
+                    <h2>常见问题</h2>
+                    <p>关于美女跳舞全集ai，你关心的一切都在这里</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item active">
+                        <div class="faq-question">
+                            <i class="fas fa-film"></i>
+                            <h3>AI生成的舞蹈视频与传统舞蹈视频有何不同？</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AI生成的舞蹈视频在画面流畅度、动作捕捉精准度上具备独特优势，同时能够模拟多种舞美环境，呈现出传统拍摄难以实现的艺术效果。此外，AI还可以通过对海量舞蹈数据的学习，生成风格化极强的创新编舞内容。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-music"></i>
+                            <h3>美女跳舞全集ai中的舞蹈涵盖了哪些主流风格？</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>作品库涵盖韩舞、街舞、爵士舞、拉丁舞、古典舞、现代舞、芭蕾舞、民族舞等十余种主流舞蹈风格，同时定期加入新兴的Urban舞蹈作品，满足不同审美偏好的用户需求。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-copyright"></i>
+                            <h3>AI舞蹈视频的版权归属如何判定？</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>平台采用区块链技术对每一支AI舞蹈视频进行原创认证，明确标注创作者信息与授权范围。AI生成的舞蹈内容版权归属于实际制作方，同时尊重原始动作数据的来源授权与权利人权益，确保版权链路清晰可追溯。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-robot"></i>
+                            <h3>这些舞蹈视频是如何通过AI制作出来的？</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AI舞蹈视频主要基于动作捕捉与深度学习技术，将真实舞者的动作轨迹通过传感器数字化建模，再由深度学习网络对动作数据进行增强与重建，最后结合虚拟场景渲染引擎，生成高质量的舞蹈画面。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-4k"></i>
+                            <h3>美女跳舞全集ai的画质和音效表现如何？</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>视频统一采用4K超清标准输出，支持杜比音效增强，配合高帧率播放技术（60fps），为观众带来沉浸式的舞蹈艺术观赏体验，保留每一个动作与节奏的细腻质感。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-handshake"></i>
+                            <h3>AI舞蹈视频会取代真人舞者吗？</h3>
+                            <i class="fas fa-chevron-down faq-toggle"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>AI舞蹈视频是舞蹈艺术与科技融合的新形式，其本质是辅助舞蹈创作与观赏体验，并不会取代真人舞者的艺术表达与情感传递。两者互为补充，共同推动舞蹈内容生态的繁荣发展。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 评论留言模块 ===== -->
+        <section class="comment-section" id="section-comment">
+            <div class="container">
+                <div class="section-title">
+                    <h2>用户留言</h2>
+                    <p>来自舞蹈爱好者的真实声音</p>
+                </div>
+                <div class="section-divider"></div>
+                <div class="comment-wrapper">
+                    <div class="comment-form-wrap">
+                        <div class="comment-form-card">
+                            <input type="text" placeholder="你的昵称" maxlength="20">
+                            <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                            <button><i class="fas fa-arrow-up"></i> 发布留言</button>
+                        </div>
+                    </div>
+                    <div class="comment-list-wrap" id="comment-list">
+                        <!-- 评论由JS动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ===== 页脚版权 ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 舞集AI · 美女跳舞全集ai 版权所有 · 本站内容受版权保护</p>
+            <p class="disclaimer">免责声明：本站所有视频内容均来自网络公开渠道，仅供个人学习交流，请于下载后24小时内删除。</p>
+        </div>
+    </footer>
+    <!-- ===== Schema 结构化数据 ===== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "AI生成的舞蹈视频与传统舞蹈视频有何不同？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "AI生成的舞蹈视频在画面流畅度、动作捕捉精准度上具备独特优势，同时能够模拟多种舞美环境，呈现出传统拍摄难以实现的艺术效果。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "美女跳舞全集ai中的舞蹈涵盖了哪些主流风格？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "作品库涵盖韩舞、街舞、爵士舞、拉丁舞、古典舞、现代舞、芭蕾舞、民族舞等十余种主流舞蹈风格，同时定期加入新兴的Urban舞蹈作品。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "AI舞蹈视频的版权归属如何判定？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "平台采用区块链技术对每一支AI舞蹈视频进行原创认证，明确标注创作者信息与授权范围，确保版权链路清晰可追溯。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "这些舞蹈视频是如何通过AI制作出来的？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "AI舞蹈视频主要基于动作捕捉与深度学习技术，将真实舞者的动作轨迹数字化建模，再结合虚拟场景渲染引擎，生成高质量的舞蹈画面。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "美女跳舞全集ai的画质和音效表现如何？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "视频统一采用4K超清标准输出，支持杜比音效增强，配合高帧率播放技术，为观众带来沉浸式观赏体验。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "AI舞蹈视频会取代真人舞者吗？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "AI舞蹈视频是舞蹈艺术与科技融合的新形式，本质是辅助舞蹈创作与观赏，不会取代真人舞者的艺术表达。"
+                    }
+                }]
+            }, {
+                "@type": "VideoObject",
+                "name": "美女跳舞全集ai精选舞蹈视频",
+                "description": "覆盖韩舞、街舞、爵士舞、古典舞、拉丁舞等风格的AI高清舞蹈视频合集。",
+                "thumbnailUrl": "https://wuji-ai.dance/static/video-thumb.jpg",
+                "uploadDate": "2026-02-12",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.8",
+                    "ratingCount": "23000"
+                }
+            }, {
+                "@type": "Article",
+                "headline": "AI如何改变舞蹈教学与观赏体验",
+                "description": "从动作捕捉到智能剪辑，AI技术正在深入舞蹈创作的各个环节。",
+                "image": "https://wuji-ai.dance/static/news-ai-dance.jpg",
+                "datePublished": "2026-02-12",
+                "dateModified": "2026-02-12",
+                "author": {
+                    "@type": "Organization",
+                    "name": "舞集AI"
+                }
+            }]
+        }
+    </script>
+    <!-- ===== 自定义JavaScript脚本 ===== -->
+    <script>
+        // ===== 滚动进度条 =====
+        (function() {
+            const progressBar = document.getElementById('scroll-progress');
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = percent + '%';
+            }
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
+        // ===== 粒子背景 =====
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initParticles();
+            }
+            function initParticles() {
+                particles = [];
+                const count = Math.min(60, Math.floor(window.innerWidth / 20));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4,
+                        r: Math.random() * 2 + 0.8,
+                        color: Math.random() > 0.5 ?
+                            'rgba(255, 92, 138, ' + (Math.random() * 0.4 + 0.1) + ')' :
+                            'rgba(139, 92, 246, ' + (Math.random() * 0.4 + 0.1) + ')'
+                    });
+                }
+            }
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        })();
+        // ===== FAQ 手风琴交互 =====
+        (function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(function(item) {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', function() {
+                    const isActive = item.classList.contains('active');
+                    // 关闭所有
+                    faqItems.forEach(function(it) {
+                        it.classList.remove('active');
+                    });
+                    // 如果之前没有激活，则打开当前
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        })();
+        // ===== 评论系统动态生成 =====
+        (function() {
+            const commentList = document.getElementById('comment-list');
+            const commentData = [
+                "这画质也太顶了吧，清晰度拉满！",
+                "更新速度快得惊人，每天都有新内容。",
+                "AI推荐太精准了，都是我喜欢的舞蹈风格。",
+                "舞蹈种类好多，从街舞到民族舞全覆盖。",
+                "被韩舞系列圈粉了，太好看了！",
+                "这个平台的视频质量真的没话说，点赞！",
+                "跳舞的姐姐们太飒了，每天都来看。",
+                "希望多一些Breaking的视频，太帅了。",
+                "用AI推荐真的方便，省去了寻找的时间。",
+                "这个月的更新量好大，根本看不完！",
+                "视频加载速度很快，一点都不卡顿。",
+                "家里电视上也能看，体验很棒。",
+                "比较了多个平台，还是这里最全。",
+                "画质细节处理得非常好，颜色也很正。",
+                "什么时候能增加一些Vintage舞蹈视频？",
+                "收藏功能很好用，可以随时回顾喜欢的舞蹈。",
+                "推荐算法的准确度让我惊讶。",
+                "从朋友那里听说的，果然名不虚传。",
+                "希望增加弹幕功能，和大家一起看。",
+                "舞蹈教学的视频也很实用，学到了很多。",
+                "字幕翻译做得不错，看外文舞蹈没有障碍。",
+                "视频分类逻辑清晰，容易找到想要的。",
+                "这里的拉丁舞视频也太绝了吧！",
+                "音效和画面配合得很好，沉浸感强。",
+                "搜了一下以前跳过的舞，居然都有！",
+                "界面设计很美观，看着舒服。",
+                "就是希望审核再快一点，新视频早点上线。",
+                "果然AI推荐就是不一样，省心。",
+                "手机端体验也很好，随时随地能看。",
+                "评论区全是同道中人，氛围很好。",
+                "这个平台真是宝藏，后悔没早发现。",
+                "跳得最好的几个视频都收藏了。",
+                "会员价格很合理，物超所值。",
+                "连小众舞蹈都有，覆盖面真广。",
+                "用平板看大屏体验太赞了。",
+                "希望多上一些古典舞的视频。",
+                "AI学习能力很强，推荐越来越准了。",
+                "周末在家看了一整天，根本停不下来。",
+                "视频资源丰富度出乎意料。",
+                "期待更多原创舞蹈内容上线！",
+                "画质和帧率都很不错，流畅不卡顿。",
+                "这个平台的舞者资源太丰富了。",
+                "让我找到了很多喜欢的舞蹈风格。",
+                "很多老舞蹈都能找到，太怀旧了。",
+                "页面加载速度很快，体验极佳。",
+                "希望可以增加慢放功能，学舞更方便。",
+                "AI自动剪辑的片段很精准，直击亮点。",
+                "孩子也很喜欢看，每天都要看一会儿。",
+                "从没想过AI能这么懂舞蹈。",
+                "五星好评，强烈推荐给朋友！"
+            ];
+            const names = [
+                "舞动精灵", "追风少年", "清风拂面", "舞痴小鹿", "月光舞者",
+                "城市旅人", "星辰大海", "荧光棒", "悦动之心", "云端漫步",
+                "热带风情", "舞韵东方", "灵巧小鹿", "浪漫音符", "街舞狂人",
+                "旋律行者", "无限舞力", "夜色温柔", "晨曦微光", "舞影随行",
+                "轻舞飞扬", "律动人生", "节奏控", "彩虹舞步", "星空观察者",
+                "舞动人生", "音符跳跃", "神秘舞者", "潮流前线", "经典传承",
+                "舞林高手", "节奏大师", "舞蹈梦想家", "影舞者", "旋律之舞",
+                "快乐舞步", "舞动奇迹", "节拍少年", "舞蹈诗人", "灵动之翼",
+                "舞者之心", "韵律之美", "舞之精灵", "芭蕾小王子", "嘻哈舞者",
+                "舞动未来", "节奏风暴", "优雅舞者", "活力舞者", "梦想舞台"
+            ];
+            const tags = [
+                '热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'
+            ];
+            const tagIcons = {
+                '热议': 'fa-fire',
+                '理性': 'fa-scale-balanced',
+                '热门': 'fa-trophy',
+                '观点': 'fa-eye',
+                '精彩': 'fa-star',
+                '讨论': 'fa-comments',
+                '催更': 'fa-bell',
+                '好评': 'fa-heart'
+            };
+            // 生成50条评论数据
+            function generateComments() {
+                const comments = [];
+                const now = Date.now();
+                for (let i = 0; i < 50; i++) {
+                    // 随机昵称（不重复）
+                    const nameIndex = i;
+                    const name = names[nameIndex];
+                    // 随机标签
+                    const tag = tags[Math.floor(Math.random() * tags.length)];
+                    // 评论正文
+                    const text = commentData[i];
+                    // 随机时间：近30天内，降序排列
+                    const timeOffset = Math.floor(Math.random() * 30 * 24 * 60 * 60 * 1000);
+                    const ts = now - timeOffset;
+                    // 点赞、回复数
+                    const likes = Math.floor(Math.random() * 1000);
+                    const replies = Math.floor(Math.random() * 50);
+                    comments.push({ name, tag, text, ts, likes, replies });
+                }
+                // 按时间降序排序
+                comments.sort(function(a, b) {
+                    return b.ts - a.ts;
+                });
+                return comments;
+            }
+            function formatTime(ts) {
+                const d = new Date(ts);
+                const pad = function(n) { return n < 10 ? '0' + n : n; };
+                return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
+                    pad(d.getHours()) + ':' + pad(d.getMinutes());
+            }
+            function renderComments() {
+                const comments = generateComments();
+                let html = '';
+                for (const c of comments) {
+                    const avatarChar = c.name.charAt(0);
+                    html += `
+                <div class="comment-item">
+                  <div class="comment-header">
+                    <div class="comment-user">
+                      <div class="avatar">${avatarChar}</div>
+                      <span class="comment-name">${c.name}</span>
+                    </div>
+                    <span class="comment-time">${formatTime(c.ts)}</span>
+                  </div>
+                  <div class="comment-tag"><i class="fas ${tagIcons[c.tag] || 'fa-tag'}"></i> ${c.tag}</div>
+                  <p class="comment-text">${c.text}</p>
+                  <div class="comment-footer">
+                    <button class="comment-reply"><i class="fas fa-reply"></i> 回复</button>
+                    <div class="comment-stats">
+                      <span><i class="fas fa-heart"></i> ${c.likes}</span>
+                      <span><i class="fas fa-comment"></i> ${c.replies}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+                }
+                html += '<div class="comment-loading"><i class="fas fa-chevron-down"></i> 向下滑动查看更多留言</div>';
+                commentList.innerHTML = html;
+            }
+            renderComments();
+        })();
+        // ===== 页面加载淡入动画 =====
+        (function() {
+            window.addEventListener('load', function() {
+                document.body.style.animation = 'fadeIn 0.8s ease-out';
+            });
+            const style = document.createElement('style');
+            style.textContent = `
+            @keyframes fadeIn {
+              from { opacity: 0; transform: translateY(10px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+          `;
+            document.head.appendChild(style);
+        })();
+    </script>
+</body>
+</html>
